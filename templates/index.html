@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏠 House Price Prediction</h1>
+
+<form action="/predict" method="POST">
+
+    <label>Total Square Feet</label>
+    <input type="number" name="total_sqft" required>
+
+    <label>BHK</label>
+    <input type="number" name="bhk" required>
+
+    <label>Bathrooms</label>
+    <input type="number" name="bath" required>
+
+    <label>Balcony</label>
+    <input type="number" name="balcony" required>
+
+    <label>Area Type</label>
+    <select name="area_type">
+        <option value="1">Super built-up Area</option>
+        <option value="0">Other Area</option>
+    </select>
+
+    <label>Location</label>
+    <select name="location">
+        <option>Whitefield</option>
+        <option>Electronic City</option>
+        <option>Marathahalli</option>
+        <option>HSR Layout</option>
+        <option>Indira Nagar</option>
+        <option>Rajaji Nagar</option>
+        <option>Yelahanka</option>
+        <option>Other</option>
+    </select>
+
+    <button type="submit">Predict Price</button>
+
+</form>
+
+{% if prediction_text %}
+<h2>{{ prediction_text }}</h2>
+{% endif %}
+
+</div>
+
+</body>
+</html>
