@@ -7,9 +7,6 @@ import joblib
 # -----------------------------
 model = joblib.load("house_price_model.pkl")
 
-# This trained model uses only these five input features.
-columns = ["total_sqft", "bath", "balcony", "bhk", "area_type_Super built-up  Area"]
-
 # -----------------------------
 # Page
 # -----------------------------
@@ -89,7 +86,7 @@ if st.button("Predict Price"):
     input_data = pd.DataFrame(
         0,
         index=[0],
-        columns=columns
+        columns=model.feature_names_in_
     )
 
     # Numeric features
@@ -98,9 +95,12 @@ if st.button("Predict Price"):
     input_data["balcony"] = balcony
     input_data["bhk"] = bhk
 
-    # The current trained model does not include location as a feature.
+    # Match the exact location and area columns used during training.
+    location_feature = f"location_{location}"
+    if location_feature not in input_data.columns:
+        location_feature = "location_other"
+    input_data[location_feature] = 1
 
-    # Match the exact feature name used while training the model.
     input_data["area_type_Super built-up  Area"] = (
         1 if area_type == "Super built-up Area" else 0
     )
